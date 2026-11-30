@@ -67,7 +67,7 @@ export class Platform {
   async saveOffer(actor,raw){this.admin(actor);const offer=validateOffer(raw);if(offer.kind==='course')offer.quiz.revision=randomUUID();const id=offer.kind+':'+offer.id;const ref=this.db.collection('offers').doc(id);const audit=this.db.collection('audit').doc();await this.db.runTransaction(async tx=>{const previous=await tx.get(ref);tx.set(ref,offer);tx.set(audit,{actor:actor.uid,action:'offer.saved',offerId:id,previousPrice:previous.data()?.price??null,price:offer.price,status:offer.status,at:this.now()});});this.cache=null;return offer;}
   async account(actor){
     const orders=await this.history(actor);const enrolments=await this.db.collection('enrolments').doc(actor.uid).collection('items').limit(200).get();
-    const enrolled=enrolments.docs.map(d=>d.data()).filter(e=>e.active===true);const ids=new Set(enrolled.map(e=>e.id));const ownedOffers=(await this.catalog()).filter(o=>ids.has(o.kind+':'+o.id)).map(o=>o.kind==='workshop'?structuredClone(o):publicOffer(o));
+    const enrolled=enrolments.docs.map(d=>d.data()).filter(e=>e.active===true);if(actor.role==='super'){const have=new Set(enrolled.map(e=>e.id));for(const o of await this.catalog(true))if(o.kind==='course'&&!have.has('course:'+o.id))enrolled.push({uid:actor.uid,id:'course:'+o.id,offerId:o.id,kind:'course',title:o.title,grants:{owner:true},active:true});}const ids=new Set(enrolled.map(e=>e.id));const ownedOffers=(await this.catalog()).filter(o=>ids.has(o.kind+':'+o.id)).map(o=>o.kind==='workshop'?structuredClone(o):publicOffer(o));
     return {user:actor,orders:orders.orders,nextCursor:orders.nextCursor,enrolled,ownedOffers};
   }
   async adminOrders(actor){this.admin(actor);const page=await this.db.collection('orders').orderBy('createdAt','desc').limit(100).get();return page.docs.map(d=>d.data());}
@@ -111,4 +111,4 @@ export async function configuredPlatform(){
   return services;
 }
 
-
+
