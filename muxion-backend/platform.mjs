@@ -98,6 +98,31 @@ export class Platform {
       return {enrolment:result.success?'active':'revoked',verifiedAt:data.verifiedAt||now};
     });
   }
+  async buildUseCases(){const page=await this.db.collection('buildUseCases').limit(50).get();return page.docs.map(d=>d.data()).sort((a,b)=>String(a.createdAt).localeCompare(String(b.createdAt)));}
+  async saveBuildUseCase(actor,raw){
+    this.admin(actor);
+    const allowed=['id','title','subtitle','image','ctaLabel','ctaUrl'];
+    if(!raw||typeof raw!=='object'||Object.keys(raw).some(k=>!allowed.includes(k)))throw new PaymentError(400,'Unsupported use case fields.');
+    const text=(v,max)=>typeof v==='string'&&v.trim().length<=max?v.trim():null;
+    const title=text(raw.title,120),subtitle=text(raw.subtitle??'',300),ctaLabel=text(raw.ctaLabel??'',40),ctaUrl=text(raw.ctaUrl??'',500);
+    if(!title)throw new PaymentError(400,'Add a title of up to 120 characters.');
+    if(subtitle===null||ctaLabel===null||ctaUrl===null)throw new PaymentError(400,'Shorten the subheader, button text or link.');
+    if(ctaLabel&&!ctaUrl)throw new PaymentError(400,'Add a link for the button.');
+    if(ctaUrl&&!httpsURL(ctaUrl)&&!/^\/(?!\/)[a-zA-Z0-9/_#?=&.%-]{0,200}$/.test(ctaUrl))throw new PaymentError(400,'Use an https:// link or a page on this site, such as /contact.');
+    const image=raw.image;
+    if(typeof image!=='string'||!(httpsURL(image)||(image.length<=300000&&/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/]+={0,2}$/.test(image))))throw new PaymentError(400,'Add a JPG, PNG or WebP image.');
+    if(raw.id!==undefined&&(typeof raw.id!=='string'||!/^[a-f0-9-]{36}$/.test(raw.id)))throw new PaymentError(400,'Invalid use case.');
+    const id=raw.id||randomUUID(),ref=this.db.collection('buildUseCases').doc(id),audit=this.db.collection('audit').doc(),now=this.now();let saved;
+    await this.db.runTransaction(async tx=>{const old=await tx.get(ref);if(raw.id&&!old.exists)throw new PaymentError(404,'Use case not found.');saved={id,title,subtitle,image,ctaLabel,ctaUrl:ctaLabel?ctaUrl:'',createdAt:old.data()?.createdAt||now,updatedAt:now,updatedBy:actor.uid};tx.set(ref,saved);tx.set(audit,{actor:actor.uid,action:'build-use-case-saved',useCaseId:id,at:now});});
+    return saved;
+  }
+  async deleteBuildUseCase(actor,id){
+    this.admin(actor);
+    if(typeof id!=='string'||!/^[a-f0-9-]{36}$/.test(id))throw new PaymentError(400,'Invalid use case.');
+    const ref=this.db.collection('buildUseCases').doc(id),audit=this.db.collection('audit').doc(),now=this.now();
+    await this.db.runTransaction(async tx=>{const old=await tx.get(ref);if(!old.exists)throw new PaymentError(404,'Use case not found.');tx.delete(ref);tx.set(audit,{actor:actor.uid,action:'build-use-case-deleted',useCaseId:id,at:now});});
+    return {deleted:true,id};
+  }
   async content(actor,id){
     if(!/^course:[a-zA-Z0-9_-]{1,80}$/.test(id))throw new PaymentError(400,'Invalid course.');
     if(!['super','admin'].includes(actor.role)){const access=await this.db.collection('enrolments').doc(actor.uid).collection('items').doc(id).get();if(access.data()?.active!==true)throw new PaymentError(403,'Purchase this course to open its lessons.');}
