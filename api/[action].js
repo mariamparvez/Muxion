@@ -31,6 +31,16 @@ export function createHandler(payments,platform=null) {
         await accountRateLimit(platform.db,actor.uid,action,req.method);
         return res.status(200).json(await platform.saveSiteVisibility(actor,jsonBody(req,1000)));
       }
+      if(action==='build-use-cases'){
+        if(!platform)throw new PaymentError(503,'Site content is temporarily unavailable.');
+        if(req.method==='GET')return res.status(200).json({useCases:await platform.buildUseCases()});
+        const actor=await platform.identity(req.headers.authorization);
+        platform.admin(actor);
+        await accountRateLimit(platform.db,actor.uid,action,req.method);
+        const body=jsonBody(req,320000);
+        if(body.delete===true)return res.status(200).json(await platform.deleteBuildUseCase(actor,body.id));
+        return res.status(200).json({useCase:await platform.saveBuildUseCase(actor,body)});
+      }
       if(action==='catalogue'&&req.method==='GET'){const offers=platform?await platform.catalog():seedOffers();return res.status(200).json({offers:offers.filter(o=>o.status==='Published').map(publicOffer)});}
       if(action==='mentorship-offers'&&req.method==='GET')return res.status(200).json({offers:learning?await learning.offers():[]});
       if(action==='certificate-verify'&&req.method==='GET'){if(!learning)throw new PaymentError(503,'Verification is temporarily unavailable.');return res.status(200).json({certificate:await learning.certificate(req.query?.id||'')});}
@@ -85,4 +95,4 @@ let handler;
 export default async function paymentApi(req,res){secureHeaders(res);try{if(!handler){const platform=await configuredPlatform();handler=createHandler(configuredHostedPayments(platform),platform);}return handler(req,res);}catch(error){console.error('account_service_init_failed',{name:error?.name,code:error?.code||error?.errorInfo?.code||'unknown'});return res.status(503).json({error:'Account services are temporarily unavailable. No payment has been started.'});}}
 export const config={maxDuration:30};
 
-
+
