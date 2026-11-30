@@ -567,3 +567,20 @@ body .tabs .btn.tab:focus-visible{outline:2px solid var(--brand-accent,#a4caff);
 .mo-rewards li.got>span{background:var(--brand-accent,#a4caff);color:#0b1220}
 .mo-rewards .form-note{margin:0;font-size:11px}
 @media(max-width:900px){.mo-grid{grid-template-columns:1fr}.mo-timer{flex-direction:column;text-align:center}.mo-timer .row{justify-content:center}}
+
+
+/* Build: use cases grouped by business need */
+.use-cases-head{display:flex;align-items:flex-end;justify-content:space-between;gap:32px;margin-bottom:clamp(24px,3vw,40px)}
+.use-cases-head h2{margin:0}
+.use-cases-head p{max-width:42ch;margin:0;font-size:15px;line-height:1.6;color:var(--muted)}
+.use-case-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.4vw,20px)}
+.use-case{display:flex;flex-direction:column;gap:12px;padding:clamp(22px,2.4vw,32px);border:1px solid var(--line);border-radius:20px;background:var(--panel)}
+.use-case h3{margin:0;font-size:clamp(20px,1.8vw,25px);font-weight:600;letter-spacing:-.6px;line-height:1.15}
+.use-case p{margin:0;max-width:36ch;font-size:14px;line-height:1.6;color:var(--muted)}
+.use-case-clients{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:10px}
+.use-case-clients a{padding:7px 13px;border:1px solid var(--line);border-radius:999px;font-size:12px;color:var(--ink);transition:border-color .15s ease,color .15s ease}
+.use-case-clients a:hover{border-color:var(--brand-accent,#e5ce64);color:var(--brand-accent,#e5ce64)}
+.use-case-clients a:focus-visible{outline:2px solid var(--brand-accent,#e5ce64);outline-offset:3px}
+@media(max-width:980px){.use-case-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:620px){.use-cases-head{flex-direction:column;align-items:flex-start;gap:12px}.use-case-grid{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.use-case-clients a{transition:none}}
