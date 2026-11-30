@@ -660,3 +660,11 @@ body .bshell.bshell .btn.secondary{background:transparent!important;border-color
 body .bshell.bshell .btn.secondary:hover{border-color:var(--brand-accent)!important;color:var(--brand-accent)!important}
 @media(max-width:760px){.bshell-bar{flex-wrap:wrap;height:auto;gap:10px;padding-block:12px}.bshell-actions{width:100%;margin-left:0;flex-wrap:wrap}}
 @media(prefers-reduced-motion:reduce){.bshell-nav a,.bshell-actions a{transition:none}}
+
+/* Build studio: horizontal use case form, image left and fields right */
+.bshell .ba-grid{grid-template-columns:minmax(0,1fr)}
+.bshell .ba-form{display:grid;grid-template-columns:minmax(240px,40%) minmax(0,1fr);column-gap:clamp(20px,2.4vw,32px);row-gap:14px;align-items:start}
+.bshell .ba-form>*{grid-column:2}
+.bshell .ba-form>.ba-preview{grid-column:1;grid-row:1/span 4;align-self:stretch;aspect-ratio:auto;min-height:240px}
+.bshell .ba-form>label:has(#use-case-image){grid-column:1;grid-row:5}
+@media(max-width:760px){.bshell .ba-form{grid-template-columns:minmax(0,1fr)}.bshell .ba-form>*,.bshell .ba-form>.ba-preview,.bshell .ba-form>label:has(#use-case-image){grid-column:1;grid-row:auto}.bshell .ba-form>.ba-preview{aspect-ratio:16/10;min-height:0}}
