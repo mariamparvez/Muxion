@@ -17,8 +17,10 @@ export function mountCircularTestimonials(root, _gsap, {reduced = false} = {}) {
   const {signal} = events;
   let active = 0;
   let last = 0;
+  let drag;
 
   toggle.hidden = true;
+  stage.setAttribute('data-lenis-prevent', '');
   quotes.forEach(quote => { quote.tabIndex = 0; });
 
   function offset(index) {
@@ -27,6 +29,7 @@ export function mountCircularTestimonials(root, _gsap, {reduced = false} = {}) {
 
   function sync() {
     const limit = stage.scrollWidth - stage.clientWidth;
+    stage.classList.toggle('can-slide', limit > 2);
     const index = cards.findIndex((_, i) => offset(i) >= limit - 2);
     last = index < 0 ? cards.length - 1 : index;
     active = 0;
@@ -56,6 +59,33 @@ export function mountCircularTestimonials(root, _gsap, {reduced = false} = {}) {
   sync();
   root.classList.add('is-circular-ready');
   stage.addEventListener('scroll', sync, {signal, passive: true});
+  stage.addEventListener('dragstart', event => event.preventDefault(), {signal});
+  stage.addEventListener('pointerdown', event => {
+    if (event.pointerType !== 'mouse' || event.button !== 0 || !last) return;
+    drag = {id: event.pointerId, x: event.clientX, left: stage.scrollLeft};
+  }, {signal});
+  stage.addEventListener('pointermove', event => {
+    if (drag?.id !== event.pointerId || !(event.buttons & 1)) return;
+    const distance = drag.x - event.clientX;
+    if (!stage.hasPointerCapture(drag.id)) {
+      if (Math.abs(distance) < 8) return;
+      stage.setPointerCapture(drag.id);
+      stage.classList.add('is-dragging');
+    }
+    event.preventDefault();
+    stage.scrollLeft = drag.left + distance;
+  }, {signal});
+  function finishDrag(event) {
+    if (drag?.id !== event.pointerId) return;
+    drag = undefined;
+    if (!stage.classList.contains('is-dragging')) return;
+    sync();
+    stage.classList.remove('is-dragging');
+    go(active);
+  }
+  stage.addEventListener('pointerup', finishDrag, {signal});
+  stage.addEventListener('pointercancel', finishDrag, {signal});
+  stage.addEventListener('lostpointercapture', finishDrag, {signal});
   root.addEventListener('click', event => {
     const button = event.target.closest('button');
     if (button === previous) go(active - 1);
@@ -75,6 +105,8 @@ export function mountCircularTestimonials(root, _gsap, {reduced = false} = {}) {
     events.abort();
     resize.disconnect();
     root.classList.remove('is-circular-ready');
+    stage.classList.remove('can-slide', 'is-dragging');
+    stage.removeAttribute('data-lenis-prevent');
     toggle.hidden = false;
     previous.disabled = next.disabled = false;
     dots.forEach(dot => { dot.hidden = false; });
