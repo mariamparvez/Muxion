@@ -44,14 +44,25 @@ function currentProduct() {
 
 const placement = new CSSStyleSheet();
 placement.replaceSync(`
+  :host {
+    --c: var(--brand-accent, var(--blue)) !important;
+    --on: var(--bg) !important;
+  }
   .right .launcher {
+    width: 48px;
+    height: 48px;
     right: calc(20px + env(safe-area-inset-right, 0px));
     bottom: calc(20px + env(safe-area-inset-bottom, 0px));
   }
+  .right .launcher svg { width: 29px; height: 29px; }
   .right .panel {
     right: calc(20px + env(safe-area-inset-right, 0px));
     bottom: calc(92px + env(safe-area-inset-bottom, 0px));
     max-height: calc(100dvh - 116px - env(safe-area-inset-bottom, 0px));
+  }
+  @media (max-width: 700px) {
+    .right .launcher { width: 44px; height: 44px; }
+    .right .launcher svg { width: 26px; height: 26px; }
   }
   @media (max-width: 480px) {
     .right .panel {
