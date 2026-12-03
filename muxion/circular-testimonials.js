@@ -1,125 +1,83 @@
-// Accessible testimonials with one active card and a scrollable quote.
-let userPaused = false;
+// Native scrolling keeps the same testimonial cards usable on touch and desktop.
 const positions = new Map();
 
-export function mountCircularTestimonials(root, gsap, {reduced = false} = {}) {
+export function mountCircularTestimonials(root, _gsap, {reduced = false} = {}) {
   const stage = root.querySelector('.circular-stage');
   const cards = [...root.querySelectorAll('.circular-quote')];
-  const toggle = root.querySelector('[data-circle="toggle"]');
-  const status = root.querySelector('.circular-status');
   if (!stage || !cards.length) return () => {};
 
   const dots = [...root.querySelectorAll('[data-circle-index]')];
+  const previous = root.querySelector('[data-circle="previous"]');
+  const next = root.querySelector('[data-circle="next"]');
+  const toggle = root.querySelector('[data-circle="toggle"]');
+  const status = root.querySelector('.circular-status');
   const quotes = cards.map(card => card.querySelector('blockquote'));
   const key = cards.map(card => card.dataset.name).join('|');
-  const expand = document.createElement('button');
-  expand.type = 'button';
-  expand.dataset.circle = 'expand';
-  expand.textContent = 'Expand';
-  expand.setAttribute('aria-expanded', 'false');
-  root.querySelector('.circular-buttons').append(expand);
-
-  let active = positions.get(key) || 0;
-  let timer, tween, pointer;
-  let visible = false, hover = false, focused = false;
-  const stop = () => clearTimeout(timer);
-  function schedule() {
-    stop();
-    if (visible && !reduced && !userPaused && !hover && !focused && !document.hidden) {
-      timer = setTimeout(() => show(active + 1), 6800);
-    }
-  }
-
-  function paint() {
-    cards.forEach((card, index) => {
-      const selected = index === active;
-      card.hidden = !selected;
-      card.classList.toggle('is-active', selected);
-      quotes[index].tabIndex = selected ? 0 : -1;
-      dots[index]?.setAttribute('aria-current', String(selected));
-    });
-    status.textContent = `${active + 1} of ${cards.length} · ${cards[active].dataset.name}`;
-  }
-
-  function updateToggle() {
-    toggle.textContent = userPaused || reduced ? 'Play' : 'Pause';
-    toggle.disabled = reduced;
-    toggle.setAttribute('aria-label', reduced ? 'Autoplay off for reduced motion' : `${userPaused ? 'Play' : 'Pause'} testimonials`);
-    toggle.setAttribute('aria-pressed', String(!userPaused && !reduced));
-  }
-
-  function show(index, manual = false) {
-    if (manual) {
-      userPaused = true;
-      updateToggle();
-    }
-    active = (index % cards.length + cards.length) % cards.length;
-    positions.set(key, active);
-    tween?.revert();
-    paint();
-    if (!reduced) tween = gsap.fromTo(cards[active], {opacity: 0}, {opacity: 1, duration: .22, clearProps: 'opacity'});
-    schedule();
-  }
-
   const events = new AbortController();
   const {signal} = events;
+  let active = 0;
+  let last = 0;
+
+  toggle.hidden = true;
+  quotes.forEach(quote => { quote.tabIndex = 0; });
+
+  function offset(index) {
+    return cards[index].offsetLeft - cards[0].offsetLeft;
+  }
+
+  function sync() {
+    const limit = stage.scrollWidth - stage.clientWidth;
+    const index = cards.findIndex((_, i) => offset(i) >= limit - 2);
+    last = index < 0 ? cards.length - 1 : index;
+    active = 0;
+    for (let i = 1; i <= last; i++) {
+      if (stage.scrollLeft >= (offset(i - 1) + Math.min(offset(i), limit)) / 2) active = i;
+    }
+    if (stage.clientWidth) positions.set(key, active);
+    previous.disabled = active === 0;
+    next.disabled = active === last;
+    dots.forEach((dot, i) => {
+      dot.hidden = i > last;
+      dot.setAttribute('aria-current', String(i === active));
+    });
+    const end = cards.findLastIndex((_, i) => offset(i) < stage.scrollLeft + stage.clientWidth - 2);
+    const label = end > active ? `${active + 1}–${end + 1} of ${cards.length}` : `${active + 1} of ${cards.length}`;
+    if (status.textContent !== label) status.textContent = label;
+  }
+
+  function go(index, animate = true) {
+    const target = Math.max(0, Math.min(index, last));
+    stage.scrollTo({left: offset(target), behavior: animate && !reduced ? 'smooth' : 'instant'});
+  }
+
+  const saved = positions.get(key) || 0;
+  sync();
+  go(saved, false);
+  sync();
+  root.classList.add('is-circular-ready');
+  stage.addEventListener('scroll', sync, {signal, passive: true});
   root.addEventListener('click', event => {
     const button = event.target.closest('button');
-    switch (button?.dataset.circle) {
-      case 'previous': show(active - 1, true); break;
-      case 'next': show(active + 1, true); break;
-      case 'toggle': userPaused = !userPaused; updateToggle(); schedule(); break;
-      case 'expand': {
-        const expanded = root.classList.toggle('is-expanded');
-        expand.textContent = expanded ? 'Collapse' : 'Expand';
-        expand.setAttribute('aria-expanded', String(expanded));
-        break;
-      }
-    }
-    if (button?.hasAttribute('data-circle-index')) show(Number(button.dataset.circleIndex), true);
+    if (button === previous) go(active - 1);
+    else if (button === next) go(active + 1);
+    else if (button?.hasAttribute('data-circle-index')) go(Number(button.dataset.circleIndex));
   }, {signal});
-
   root.addEventListener('keydown', event => {
-    const steps = {ArrowLeft: active - 1, ArrowRight: active + 1, Home: 0, End: cards.length - 1};
+    const steps = {ArrowLeft: active - 1, ArrowRight: active + 1, Home: 0, End: last};
     if (!Object.hasOwn(steps, event.key) || event.target.closest('blockquote')) return;
     event.preventDefault();
-    show(steps[event.key], true);
+    go(steps[event.key]);
   }, {signal});
-  stage.addEventListener('pointerdown', event => {
-    if (event.button === 0) pointer = {id: event.pointerId, x: event.clientX, y: event.clientY};
-  }, {signal});
-  stage.addEventListener('pointerup', event => {
-    if (pointer?.id !== event.pointerId) return;
-    const dx = event.clientX - pointer.x;
-    const dy = event.clientY - pointer.y;
-    pointer = null;
-    if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.5 && !getSelection()?.toString()) {
-      show(active + (dx < 0 ? 1 : -1), true);
-    }
-  }, {signal});
-  stage.addEventListener('pointercancel', () => { pointer = null; }, {signal});
-  root.addEventListener('pointerenter', () => { hover = true; stop(); }, {signal});
-  root.addEventListener('pointerleave', () => { hover = false; schedule(); }, {signal});
-  root.addEventListener('focusin', () => { focused = true; stop(); }, {signal});
-  root.addEventListener('focusout', event => { focused = root.contains(event.relatedTarget); schedule(); }, {signal});
-  document.addEventListener('visibilitychange', schedule, {signal});
-  const observer = new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; schedule(); }, {threshold: .2});
-  observer.observe(root);
-  root.classList.add('is-circular-ready');
-  paint();
-  updateToggle();
+  const resize = new ResizeObserver(sync);
+  resize.observe(stage);
 
   return () => {
-    stop();
-    tween?.revert();
     events.abort();
-    observer.disconnect();
-    root.classList.remove('is-circular-ready', 'is-expanded');
-    expand.remove();
-    cards.forEach((card, index) => {
-      card.hidden = false;
-      card.classList.remove('is-active');
-      quotes[index].removeAttribute('tabindex');
-    });
+    resize.disconnect();
+    root.classList.remove('is-circular-ready');
+    toggle.hidden = false;
+    previous.disabled = next.disabled = false;
+    dots.forEach(dot => { dot.hidden = false; });
+    quotes.forEach(quote => quote.removeAttribute('tabindex'));
   };
 }
