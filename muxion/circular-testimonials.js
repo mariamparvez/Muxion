@@ -10,6 +10,7 @@ export function mountCircularTestimonials(root, _gsap, {reduced = false} = {}) {
   const previous = root.querySelector('[data-circle="previous"]');
   const next = root.querySelector('[data-circle="next"]');
   const toggle = root.querySelector('[data-circle="toggle"]');
+  const buttons = root.querySelector('.circular-buttons');
   const status = root.querySelector('.circular-status');
   const quotes = cards.map(card => card.querySelector('blockquote'));
   const key = cards.map(card => card.dataset.name).join('|');
@@ -18,6 +19,23 @@ export function mountCircularTestimonials(root, _gsap, {reduced = false} = {}) {
   let active = 0;
   let last = 0;
   let drag;
+  let launcherLift = 0;
+
+  function avoidLauncherOverlap() {
+    const arrows = buttons.getBoundingClientRect();
+    const launcher = document.querySelector('[data-faheen]')?.shadowRoot?.querySelector('.launcher');
+    const launchers = [document.querySelector('.whatsapp'), launcher]
+      .filter(el => el?.getClientRects().length)
+      .map(el => el.getBoundingClientRect());
+    const overlap = launchers.some(rect => (
+      arrows.width && arrows.left < rect.right && arrows.right > rect.left
+      && arrows.bottom + 10 > rect.top + launcherLift && arrows.top - 10 < rect.bottom + launcherLift
+    ));
+    const lift = overlap ? Math.max(0, Math.ceil(Math.max(...launchers.map(rect => rect.bottom + launcherLift)) - arrows.top + 10)) : 0;
+    if (lift === launcherLift) return;
+    launcherLift = lift;
+    document.documentElement.style.setProperty('--testimonial-launcher-lift', `${lift}px`);
+  }
 
   toggle.hidden = true;
   stage.setAttribute('data-lenis-prevent', '');
@@ -98,12 +116,16 @@ export function mountCircularTestimonials(root, _gsap, {reduced = false} = {}) {
     event.preventDefault();
     go(steps[event.key]);
   }, {signal});
-  const resize = new ResizeObserver(sync);
+  window.addEventListener('scroll', avoidLauncherOverlap, {signal, passive: true});
+  window.addEventListener('resize', avoidLauncherOverlap, {signal});
+  const resize = new ResizeObserver(() => { sync(); avoidLauncherOverlap(); });
   resize.observe(stage);
+  resize.observe(buttons);
 
   return () => {
     events.abort();
     resize.disconnect();
+    document.documentElement.style.removeProperty('--testimonial-launcher-lift');
     root.classList.remove('is-circular-ready');
     stage.classList.remove('can-slide', 'is-dragging');
     stage.removeAttribute('data-lenis-prevent');
