@@ -24,8 +24,8 @@ body[data-theme=build] .universe-content>.universe-approach{position:relative;is
 .circular-quote .avatar{width:clamp(30px,6vh,60px);height:clamp(30px,6vh,60px);flex:0 0 auto;object-fit:cover;border:2px solid var(--testimonial-accent);border-radius:var(--radius)}
 .circular-quote .quote-person strong{font-size:clamp(15px,1.4vw,25px);line-height:1.2;display:block}
 .circular-quote .quote-person small{display:block;color:var(--muted);font-size:clamp(12px,1vw,18px);line-height:1.25;margin-top:4px}
-.circular-controls{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:clamp(10px,2vh,18px);flex:none}
-.circular-buttons{display:flex;align-items:center;gap:8px}
+.circular-controls{display:flex;align-items:center;justify-content:flex-start;gap:12px;margin-top:clamp(10px,2vh,18px);flex:none}
+.circular-buttons{order:-1;display:flex;align-items:center;gap:8px}
 .circular-buttons button{min-width:44px;min-height:44px;border:1px solid var(--line);border-radius:var(--radius);background:var(--panel);color:var(--testimonial-accent);font:inherit;cursor:pointer}
 .circular-buttons button:hover{border-color:var(--testimonial-accent)}
 .circular-buttons button:disabled{opacity:.45;cursor:default}
