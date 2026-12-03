@@ -35,12 +35,13 @@ body[data-theme=build] .universe-content>.universe-approach{position:relative;is
 .circular-quote .avatar{width:clamp(30px,6vh,60px);height:clamp(30px,6vh,60px);flex:0 0 auto;object-fit:cover;border:2px solid var(--testimonial-accent);border-radius:var(--radius)}
 .circular-quote .quote-person strong{font-size:clamp(15px,1.4vw,25px);line-height:1.2;display:block}
 .circular-quote .quote-person small{display:block;color:var(--muted);font-size:clamp(12px,1vw,18px);line-height:1.25;margin-top:4px}
-.circular-controls{display:flex;align-items:center;justify-content:flex-start;gap:12px;margin-top:clamp(10px,2vh,18px);flex:none}
-.circular-buttons{order:-1;display:flex;align-items:center;gap:8px}
+.circular-controls{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:clamp(10px,2vh,18px);flex:none}
+html[data-muxion-faheen] .circular-controls{padding-inline-end:calc(108px + env(safe-area-inset-right,0px))}
+.circular-buttons{display:flex;align-items:center;gap:8px;flex:none;margin-inline-start:auto}
 .circular-buttons button{min-width:44px;min-height:44px;border:1px solid var(--line);border-radius:var(--radius);background:var(--panel);color:var(--testimonial-accent);font:inherit;cursor:pointer}
 .circular-buttons button:hover{border-color:var(--testimonial-accent)}
 .circular-buttons button:disabled{opacity:.45;cursor:default}
-.circular-dots{display:flex;align-items:center;gap:3px}
+.circular-dots{display:flex;align-items:center;gap:3px;flex-wrap:wrap;min-width:0}
 .circular-dots button{width:24px;height:32px;border:0;background:none;cursor:pointer;padding:0}
 .circular-dots button:before{content:'';display:block;width:6px;height:6px;margin:auto;border-radius:6px;background:var(--testimonial-accent);opacity:.38}
 .circular-dots button[aria-current=true]:before{opacity:1;width:16px}
@@ -49,9 +50,9 @@ body[data-theme=build] .universe-content>.universe-approach{position:relative;is
 .section.testimonial-section>.section-head{display:block;text-align:center;flex:none;margin:0 0 clamp(18px,3vh,30px);padding-block-start:clamp(16px,3.5vh,34px)}
 .section.testimonial-section>.section-head h2{max-width:none;width:100%;margin:0 auto;font-size:clamp(22px,3.1vw,40px);line-height:1.18;white-space:normal;text-wrap:balance}
 .academy-page .section.testimonial-section{height:min(56vh,440px)}
-.academy-page .circular-quote{--card-width:calc((100% - var(--card-gap)) / 2)}
+
 @media(max-width:1050px){.circular-quote{--card-width:calc((100% - var(--card-gap)) / 2)}}
-@media(max-width:620px){.circular-quote,.academy-page .circular-quote{--card-width:100%}}
+@media(max-width:620px){.circular-quote{--card-width:100%}}
 body[data-theme=academy] .tutor-banner{padding-block:clamp(24px,3vw,40px)}
 body[data-theme=academy] .collab-cursor small{background:#0b1628;color:#d5e6ff;border:1px solid #48668f;box-shadow:0 3px 12px #0005}
 body[data-theme=academy] .collab-chip{background:#0b1628;border-color:#48668f;color:#d5e6ff}
