@@ -49,11 +49,13 @@ placement.replaceSync(`
     --on: var(--bg) !important;
   }
   .right .launcher {
+    color: #101827;
     width: 48px;
     height: 48px;
     right: calc(20px + env(safe-area-inset-right, 0px));
     bottom: calc(20px + env(safe-area-inset-bottom, 0px));
   }
+  .right .launcher svg, .right .panel header { color: #101827; }
   .right .launcher svg { width: 29px; height: 29px; }
   .right .panel {
     right: calc(20px + env(safe-area-inset-right, 0px));
