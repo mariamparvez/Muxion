@@ -679,4 +679,5 @@ body[data-theme=build] .whatsapp:hover,a.use-case-cta:hover{background:#6b3ad8;c
 body[data-theme=build] ::selection{background:#5b2bc4;color:#fff}
 
 /* Build: tint the gold photos and hero video purple */
-:is(.build-hero-background,.build-hero-video,.build-founder-photo img,img[src*="yellow-pencil"],img[src*="build-hero-gold"],video[src*="build-hero-gold"]){filter:hue-rotate(219deg) saturate(1.05)}
+:is(.build-hero-background,.build-hero-video,img[src*="build-hero-gold"],video[src*="build-hero-gold"]){filter:hue-rotate(219deg) saturate(1.05)}
+:is(.build-founder-photo img,img[src*="yellow-pencil"]){filter:grayscale(1) sepia(.18) hue-rotate(220deg) saturate(1.4) brightness(1.02) contrast(1.08)}
