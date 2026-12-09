@@ -6,7 +6,7 @@ function libraries(){return ready||=(window.p5?Promise.resolve():script('./asset
 export async function mountTrunkBackground(container){
  await libraries();if(!container.isConnected)return()=>{};
  window.p5.disableFriendlyErrors=true;
- const effect=window.VANTA.TRUNK({el:container,p5:window.p5,color:0xe5ce64,backgroundColor:0x171710,spacing:2,chaos:1.25,mouseControls:false,touchControls:false,gyroControls:false,minHeight:160,minWidth:160,scale:1,scaleMobile:1});
+ const effect=window.VANTA.TRUNK({el:container,p5:window.p5,color:0xa064e5,backgroundColor:0x131017,spacing:2,chaos:1.25,mouseControls:false,touchControls:false,gyroControls:false,minHeight:160,minWidth:160,scale:1,scaleMobile:1});
  // TRUNK draws through p5; the empty Three.js animation loop is unnecessary.
  cancelAnimationFrame(effect.req);
  const drawing=effect.p5;if(typeof drawing?.noLoop!=='function'){effect.destroy();return()=>{};}
