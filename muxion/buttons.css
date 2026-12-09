@@ -1,8 +1,8 @@
 /* One authoritative state system for all button variants. */
 :root,body[data-theme=academy]{--button-bg:#255aa9;--button-fg:#ffffff;--button-hover:#194985;--button-pressed:#113763;--button-outline:#b8d6ff}
 body[data-theme=learning]{--button-bg:#91c4ab;--button-fg:#081a10;--button-hover:#b3dfca;--button-pressed:#78b496;--button-outline:#c9f3df}
-body[data-theme=build]{--button-bg:#e5ce64;--button-fg:#192010;--button-hover:#f4e29b;--button-pressed:#cbb349;--button-outline:#fff2b7}
-.build-teaser{--button-bg:#202b1c;--button-fg:#fff4bf;--button-hover:#35442a;--button-pressed:#12200e;--button-outline:#202b1c}
+body[data-theme=build]{--button-bg:#a064e5;--button-fg:#171020;--button-hover:#c59bf4;--button-pressed:#8649cb;--button-outline:#d9b7ff}
+.build-teaser{--button-bg:#202b1c;--button-fg:#ddbfff;--button-hover:#362a44;--button-pressed:#12200e;--button-outline:#202b1c}
 body .btn{background-color:var(--button-bg)!important;background-image:none!important;color:var(--button-fg)!important;border-color:transparent!important}
 body .btn:hover{background-color:var(--button-hover)!important;color:var(--button-fg)!important}
 body .btn:active{background-color:var(--button-pressed)!important;color:var(--button-fg)!important;transform:translateY(0)}
@@ -12,9 +12,9 @@ body .btn.secondary:active{background-color:#314b6c!important;color:#fff!importa
 body .btn.light{background-color:#edf3fc!important;color:#10213a!important;border-color:#edf3fc!important}
 body .btn.light:hover{background-color:#fff!important;color:#10213a!important}
 body .btn.light:active{background-color:#c7d8ef!important;color:#10213a!important}
-body .btn.yellow{background-color:#e5ce64!important;color:#192010!important;border-color:#e5ce64!important}
-body .btn.yellow:hover{background-color:#f4e29b!important;color:#192010!important}
-body .btn.yellow:active{background-color:#cbb349!important;color:#192010!important}
+body .btn.yellow{background-color:#a064e5!important;color:#171020!important;border-color:#a064e5!important}
+body .btn.yellow:hover{background-color:#c59bf4!important;color:#171020!important}
+body .btn.yellow:active{background-color:#8649cb!important;color:#171020!important}
 body .btn.danger{background-color:#652b40!important;color:#ffe6ed!important;border-color:#ac6880!important}
 body .btn.danger:hover{background-color:#81374f!important;color:#fff!important}
 body .btn.danger:active{background-color:#4c1e2f!important;color:#fff!important}
