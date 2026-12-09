@@ -31,7 +31,7 @@ const signed = value => (value > 0 ? `+${value}` : value < 0 ? `−${-value}` : 
 
 
 export function mountTechText(container,options={}){
-const settingsRef={current:{text:container.textContent,fontFamily:getComputedStyle(container).fontFamily,fontWeight:900,fontSize:parseFloat(getComputedStyle(container).fontSize),letterSpacing:-0.065,color:'currentColor',accentColor:'#e5ce64',align:'center',reach:160,softness:0.7,dashLength:4,dashGap:3,strokeWidth:1,lineStyle:'dashed',reveal:'letter',specks:8,selection:true,labels:true,draggable:false,bounce:0.3,sweep:false,speed:0.7,clickKick:true,intro:'metrics',introDuration:1.65,guides:false,...options}};
+const settingsRef={current:{text:container.textContent,fontFamily:getComputedStyle(container).fontFamily,fontWeight:900,fontSize:parseFloat(getComputedStyle(container).fontSize),letterSpacing:-0.065,color:'currentColor',accentColor:'#a064e5',align:'center',reach:160,softness:0.7,dashLength:4,dashGap:3,strokeWidth:1,lineStyle:'dashed',reveal:'letter',specks:8,selection:true,labels:true,draggable:false,bounce:0.3,sweep:false,speed:0.7,clickKick:true,intro:'metrics',introDuration:1.65,guides:false,...options}};
 const wakeRef={current:()=>{}};
     const canvas = document.createElement('canvas');
     canvas.className='tech-text-canvas';canvas.setAttribute('aria-hidden','true');container.append(canvas);
