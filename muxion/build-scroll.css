@@ -7,14 +7,14 @@ html,body{overflow-x:clip}
 .build-scroll-track.has-entry-parallax .build-scroll-sticky:before{transform:translate(-50%,calc(-50% + var(--showcase-halo-y,0px)))}
 .build-scroll-track.has-entry-parallax .build-scroll-sticky:after{transform:translate(-50%,calc(-50% - var(--showcase-halo-y,0px)))}
 .build-scroll-sticky{position:sticky;top:0;height:100svh;min-height:560px;overflow:hidden;isolation:isolate;background:#030507}
-.build-scroll-sticky:before,.build-scroll-sticky:after{content:"";position:absolute;pointer-events:none;border:1px solid #a064e51c;border-radius:50%;width:72vmin;aspect-ratio:1;left:50%;top:50%;transform:translate(-50%,-50%);z-index:-1}
+.build-scroll-sticky:before,.build-scroll-sticky:after{content:"";position:absolute;pointer-events:none;border:1px solid #6e9adb1c;border-radius:50%;width:72vmin;aspect-ratio:1;left:50%;top:50%;transform:translate(-50%,-50%);z-index:-1}
 .build-scroll-sticky:after{width:94vmin;border-color:#91c4ab12}
 .build-scroll-bottom{position:absolute;z-index:10;left:clamp(20px,5vw,76px);right:clamp(20px,5vw,76px);display:flex;align-items:center;justify-content:space-between;gap:24px;color:#b5c3d5;font-size:9px;letter-spacing:.15em;text-transform:uppercase}
 .build-scroll-bottom{bottom:clamp(20px,4vh,42px);font-size:9px}
 .build-scroll-progress{height:1px;background:#415066;flex:1;max-width:180px;overflow:hidden}
-.build-scroll-progress i{display:block;width:100%;height:100%;background:#a064e5;transform:scaleX(0);transform-origin:left center;will-change:transform}
+.build-scroll-progress i{display:block;width:100%;height:100%;background:#6e9adb;transform:scaleX(0);transform-origin:left center;will-change:transform}
 .build-scroll-stage{position:absolute;inset:0;overflow:hidden;perspective:1800px;perspective-origin:50% 50%;transform-style:preserve-3d;--scroll-position:0;--final-zoom:0;--scroll-progress:0}
-.build-scroll-frame{display:block;position:absolute;left:50%;top:50%;width:min(55vw,1080px);height:min(27.5vw,540px);aspect-ratio:2/1;margin:0;padding:0;background:#f7f7f6;color:#111923;border:1px solid #a064e550;border-radius:14px;box-shadow:0 34px 100px #000c;overflow:hidden;text-decoration:none;transform:none;transform-origin:center;will-change:transform,opacity;backface-visibility:hidden;transition:box-shadow .25s ease}
+.build-scroll-frame{display:block;position:absolute;left:50%;top:50%;width:min(55vw,1080px);height:min(27.5vw,540px);aspect-ratio:2/1;margin:0;padding:0;background:#f7f7f6;color:#111923;border:1px solid #6e9adb50;border-radius:14px;box-shadow:0 34px 100px #000c;overflow:hidden;text-decoration:none;transform:none;transform-origin:center;will-change:transform,opacity;backface-visibility:hidden;transition:box-shadow .25s ease}
 .build-scroll-frame:focus-visible{outline:3px solid #91c4ab;outline-offset:5px}
 .build-scroll-frame img{display:block;width:100%;height:100%;object-fit:contain;background:#f7f7f6}
 .build-impact{position:absolute;inset:0;z-index:6;display:grid;place-items:center;padding:clamp(38px,7vh,88px) clamp(22px,7vw,110px);color:#f4f5f7;visibility:hidden;pointer-events:none;isolation:isolate}
@@ -26,7 +26,7 @@ html,body{overflow-x:clip}
 .build-impact-metrics article{min-height:250px;padding:clamp(28px,5vw,72px) clamp(18px,3vw,44px);border-right:1px solid #303743;display:flex;flex-direction:column;justify-content:space-between;gap:30px}
 .build-impact-metrics article:first-child{padding-left:0}
 .build-impact-metrics article:last-child{border-right:0;padding-right:0}
-.build-impact-metrics strong{font-size:clamp(64px,10vw,148px);font-weight:600;line-height:.8;letter-spacing:-.085em;font-variant-numeric:tabular-nums;color:#a064e5;white-space:nowrap}
+.build-impact-metrics strong{font-size:clamp(64px,10vw,148px);font-weight:600;line-height:.8;letter-spacing:-.085em;font-variant-numeric:tabular-nums;color:#6e9adb;white-space:nowrap}
 .build-impact-metrics strong .build-impact-plus{font-size:.62em;color:inherit;vertical-align:baseline;letter-spacing:-.06em;margin-left:.035em}
 .build-impact-metrics p{margin:0;color:#c3cbd6;font-size:clamp(14px,1.6vw,20px);letter-spacing:-.02em}
 .build-impact-terms{margin:12px 0 0;color:#8c96a3;font-size:9px;letter-spacing:.035em;text-align:right}
