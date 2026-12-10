@@ -97,7 +97,7 @@ function syncChat() {
     bot = window.Faheen.mount(document.body, {
       name: `Faheen · ${business}`, business, greeting, suggestions,
       info: `${info}\n${contact}\nAnswer within this product scope. For another Muxion product, direct the visitor to its product page and chat.`,
-      color: '#a4caff', voice: false, actions: false, position: 'right', launcher: 'faheen'
+      color: '#a4caff', voice: true, actions: false, position: 'right', launcher: 'faheen'
     });
     bot.host.shadowRoot.adoptedStyleSheets = [placement];
     bots.set(product, bot);
