@@ -23,6 +23,7 @@ export function createHandler(payments,platform=null) {
       if(process.env.VERCEL_PROJECT_PRODUCTION_URL)allowed.add('https://'+process.env.VERCEL_PROJECT_PRODUCTION_URL);
       if(req.method==='POST'&&!allowed.has(req.headers.origin))throw new PaymentError(403,'A same-origin checkout request is required.');
       if(req.headers.origin&&!allowed.has(req.headers.origin))throw new PaymentError(403,'A same-origin request is required.');
+      if(req.method==='GET'&&['site-visibility','build-use-cases','catalogue','mentorship-offers'].includes(action))res.setHeader('Vercel-CDN-Cache-Control','max-age=30, stale-while-revalidate=300');
       if(action==='site-visibility'){
         if(!platform)throw new PaymentError(503,'Site settings are temporarily unavailable.');
         if(req.method==='GET')return res.status(200).json(await platform.siteVisibility());
